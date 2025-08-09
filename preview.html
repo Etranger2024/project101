@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turing Mall - Mobile Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 375px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .nav-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            color: #666;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .nav-tab.active {
+            color: #2563eb;
+            border-bottom: 2px solid #2563eb;
+        }
+        
+        .content {
+            padding: 20px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 4px solid #2563eb;
+        }
+        
+        .feature-card h3 {
+            color: #2563eb;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .feature-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .status {
+            background: #f0f9ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .status h3 {
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+        
+        .status-list {
+            list-style: none;
+        }
+        
+        .status-list li {
+            padding: 5px 0;
+            color: #374151;
+        }
+        
+        .status-list li::before {
+            content: "🔄 ";
+            margin-right: 8px;
+        }
+        
+        .status-list li.success::before {
+            content: "✅ ";
+        }
+        
+        .btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            width: 100%;
+            margin: 10px 0;
+        }
+        
+        .btn:hover {
+            background: #1d4ed8;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛍️ Turing Mall</h1>
+            <p>Modern E-commerce Platform</p>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="nav-tab active">Home</button>
+            <button class="nav-tab">Categories</button>
+            <button class="nav-tab">Cart</button>
+            <button class="nav-tab">Profile</button>
+        </div>
+        
+        <div class="content">
+            <div class="status">
+                <h3>🚀 Service Status</h3>
+                <ul class="status-list">
+                    <li class="success">Project renamed to "Turing Mall"</li>
+                    <li class="success">UI updated to English</li>
+                    <li class="success">Modern blue theme applied</li>
+                    <li id="backend-status">Backend starting up...</li>
+                    <li id="admin-status">Admin web starting up...</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card">
+                <h3>🎯 Featured Brands</h3>
+                <p>Turing curated premium brands for you</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>⚡ Flash Sale</h3>
+                <p>Limited time offers on trending products</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>🔥 Trending Products</h3>
+                <p>Discover beautiful things in life</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>❤️ You May Like</h3>
+                <p>Everything you like is here</p>
+            </div>
+            
+            <button class="btn" onclick="checkServices()">🔄 Check Service Status</button>
+            <button class="btn" onclick="openAdmin()">🎛️ Open Admin Panel</button>
+        </div>
+        
+        <div class="footer">
+            <p>Turing Mall © 2024 - Mobile Preview</p>
+            <p>For full mobile experience, use HBuilderX</p>
+        </div>
+    </div>
+
+    <script>
+        function checkServices() {
+            // Update backend status
+            fetch('http://localhost:8085/actuator/health')
+                .then(response => response.json())
+                .then(data => {
+                    const status = document.getElementById('backend-status');
+                    status.textContent = 'Backend running successfully!';
+                    status.className = 'success';
+                })
+                .catch(() => {
+                    document.getElementById('backend-status').textContent = 'Backend starting up...';
+                });
+            
+            // Check admin web
+            fetch('http://localhost:9528')
+                .then(() => {
+                    const status = document.getElementById('admin-status');
+                    status.textContent = 'Admin web ready!';
+                    status.className = 'success';
+                })
+                .catch(() => {
+                    document.getElementById('admin-status').textContent = 'Admin web starting up...';
+                });
+        }
+        
+        function openAdmin() {
+            window.open('http://localhost:9528', '_blank');
+        }
+        
+        // Auto check status every 10 seconds
+        setInterval(checkServices, 10000);
+        
+        // Initial check after 5 seconds
+        setTimeout(checkServices, 5000);
+    </script>
+</body>
+</html> 
